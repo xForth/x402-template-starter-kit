@@ -1,0 +1,22 @@
+[template]
+name = "x402 Starter Kit with PostgreSQL"
+description = "Full-featured payment API with Axum, PostgreSQL, and SQLx"
+version = "1.0.0"
+authors = ["x402 Community"]
+repository = "https://github.com/coinbase/x402-templates-starter-kit"
+tags = ["axum", "postgres", "sqlx", "payment-api", "database"]
+min_rust_version = "1.70.0"
+min_x402_cli_version = "0.1.0"
+
+[parameters]
+project_name = { type = "string", default = "my-payment-api", pattern = "^[a-z][a-z0-9-]*$", description = "Project name (lowercase, alphanumeric and dashes)" }
+author = { type = "string", default = "Your Name", description = "Author name for Cargo.toml" }
+db_user = { type = "string", default = "postgres", description = "PostgreSQL username" }
+db_password = { type = "string", default = "password", description = "PostgreSQL password" }
+db_host = { type = "string", default = "localhost", description = "PostgreSQL host" }
+db_port = { type = "string", default = "5432", pattern = "^[0-9]{4,5}$", description = "PostgreSQL port" }
+port = { type = "string", default = "3000", pattern = "^[0-9]{4,5}$", description = "API server port" }
+
+[files]
+include = ["src/**/*", "migrations/**/*", "Cargo.toml", "docker-compose.yml", ".env.example", ".gitignore", "README.md"]
+exclude = ["target/**/*", ".git/**/*", "*.log"]
